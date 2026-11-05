@@ -1,0 +1,13 @@
+{
+  "principals": {
+    "triage-agent": {"scopes": ["incident:read"]},
+    "case-search": {"scopes": ["incident:read"]}
+  },
+  "tools": {
+    "search_incidents": {"identity": "case-search", "scopes": ["incident:read"]}
+  },
+  "calls": [
+    {"id": "step-01", "caller": "triage-agent", "tool": "search_incidents", "delegated_scopes": ["incident:read"]},
+    {"id": "step-02", "caller": "triage-agent", "tool": "search_incidents", "delegated_scopes": ["incident:write"]}
+  ]
+}
